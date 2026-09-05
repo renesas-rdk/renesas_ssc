@@ -1,0 +1,23 @@
+{
+  "configById": {
+    "RawMessages!22dm4ln": {
+      "defaultExpanded": false,
+      "topicPath": "/tactile_glove_state_broadcaster/names.keys[:]"
+    },
+    "RawMessages!3t324d9": {
+      "defaultExpanded": false,
+      "topicPath": "/tactile_glove_state_broadcaster/values.values[:]"
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": "RawMessages!22dm4ln",
+    "second": "RawMessages!3t324d9",
+    "direction": "row",
+    "splitPercentage": 48.32535885167464
+  }
+}

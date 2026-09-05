@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ssc_tactile_glove">
+
+  <!-- Description macro (minimal glove_base attachment frame) -->
+  <xacro:include filename="$(find ssc_tactile_glove_description)/urdf/ssc_tactile_glove_macro.xacro"/>
+
+  <!-- ros2_control macro (hardware plugin + <sensor> interfaces) -->
+  <xacro:include filename="$(find ssc_tactile_glove_ros2_control)/urdf/ssc_tactile_glove_macro.ros2_control.xacro"/>
+
+  <!-- Arguments -->
+  <xacro:arg name="transport" default="serial"/>
+  <xacro:arg name="serial_port" default="/dev/ttyUSB0"/>
+  <xacro:arg name="init_sequence_file" default=""/>
+  <xacro:arg name="spi_device" default="/dev/spidev1.0"/>
+  <xacro:arg name="spi_speed_hz" default="7500000"/>
+  <xacro:arg name="spi_mode" default="0"/>
+  <xacro:arg name="amp_upper_limit" default="10000"/>
+  <xacro:arg name="pad_pinky_amp_ref" default="0"/>
+  <xacro:arg name="pad_ring_amp_ref" default="0"/>
+  <xacro:arg name="pad_middle_amp_ref" default="0"/>
+  <xacro:arg name="pad_index_amp_ref" default="0"/>
+  <xacro:arg name="pad_thumb_amp_ref" default="0"/>
+  <xacro:arg name="pad_palm_amp_ref" default="0"/>
+  <xacro:arg name="pad_aux_amp_ref" default="0"/>
+  <xacro:arg name="use_mock_hardware" default="false"/>
+  <xacro:arg name="prefix" default=""/>
+
+  <link name="world"/>
+
+  <xacro:ssc_tactile_glove parent="world" prefix="$(arg prefix)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ssc_tactile_glove>
+
+  <xacro:ssc_tactile_glove_ros2_control
+    name="ssc_tactile_glove"
+    transport="$(arg transport)"
+    serial_port="$(arg serial_port)"
+    init_sequence_file="$(arg init_sequence_file)"
+    spi_device="$(arg spi_device)"
+    spi_speed_hz="$(arg spi_speed_hz)"
+    spi_mode="$(arg spi_mode)"
+    amp_upper_limit="$(arg amp_upper_limit)"
+    pad_pinky_amp_ref="$(arg pad_pinky_amp_ref)"
+    pad_ring_amp_ref="$(arg pad_ring_amp_ref)"
+    pad_middle_amp_ref="$(arg pad_middle_amp_ref)"
+    pad_index_amp_ref="$(arg pad_index_amp_ref)"
+    pad_thumb_amp_ref="$(arg pad_thumb_amp_ref)"
+    pad_palm_amp_ref="$(arg pad_palm_amp_ref)"
+    pad_aux_amp_ref="$(arg pad_aux_amp_ref)"
+    use_mock_hardware="$(arg use_mock_hardware)"
+    prefix="$(arg prefix)"
+  />
+
+</robot>

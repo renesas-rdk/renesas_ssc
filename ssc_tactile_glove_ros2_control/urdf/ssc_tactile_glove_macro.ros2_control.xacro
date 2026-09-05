@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    ROS 2 control macro for the Renesas SSC tactile glove.
+    Declares a <ros2_control type="sensor"> block with 7 pads, each exposing
+    amplitude, contact, i, and q state interfaces.
+  -->
+
+  <xacro:macro name="ssc_tactile_glove_ros2_control" params="
+    name:=ssc_tactile_glove
+    transport:=serial
+    serial_port:=/dev/ttyUSB0
+    init_sequence_file:=''
+    spi_device:=/dev/spidev1.0
+    spi_speed_hz:=7500000
+    spi_mode:=0
+    amp_upper_limit:=10000
+    pad_pinky_amp_ref:=0
+    pad_ring_amp_ref:=0
+    pad_middle_amp_ref:=0
+    pad_index_amp_ref:=0
+    pad_thumb_amp_ref:=0
+    pad_palm_amp_ref:=0
+    pad_aux_amp_ref:=0
+    use_mock_hardware:=false
+    prefix:=''
+    ">
+
+    <!--
+      ros2_control on Jazzy ships only mock_components/GenericSystem, which is a
+      SystemInterface. To reuse it for mock sensor data, the mock block must be
+      declared with type="system" (the real block stays type="sensor"). Both
+      expose the same 7 sensor tags with identical state interfaces, so
+      downstream broadcaster config works in either mode.
+    -->
+
+    <xacro:macro name="_ssc_tactile_glove_pads" params="prefix">
+      <sensor name="${prefix}pad_pinky">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <sensor name="${prefix}pad_ring">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <sensor name="${prefix}pad_middle">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <sensor name="${prefix}pad_index">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <sensor name="${prefix}pad_thumb">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <sensor name="${prefix}pad_palm">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+      <!-- RICBox_Settings.log StartSensor uses mask 0x003f, so aux/channel 6 is unused on this glove. -->
+      <sensor name="${prefix}pad_aux">
+        <state_interface name="amplitude"/>
+        <state_interface name="contact"/>
+        <state_interface name="i"/>
+        <state_interface name="q"/>
+      </sensor>
+    </xacro:macro>
+
+    <xacro:if value="${use_mock_hardware}">
+      <ros2_control name="${prefix}${name}" type="system">
+        <hardware>
+          <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <xacro:_ssc_tactile_glove_pads prefix="${prefix}"/>
+      </ros2_control>
+    </xacro:if>
+
+    <xacro:unless value="${use_mock_hardware}">
+      <ros2_control name="${prefix}${name}" type="sensor">
+        <hardware>
+          <plugin>ssc_tactile_glove_ros2_control/SscTactileGloveHardwareInterface</plugin>
+          <param name="transport">${transport}</param>
+          <param name="serial_port">${serial_port}</param>
+          <param name="init_sequence_file">${init_sequence_file}</param>
+          <param name="spi_device">${spi_device}</param>
+          <param name="spi_speed_hz">${spi_speed_hz}</param>
+          <param name="spi_mode">${spi_mode}</param>
+          <param name="amp_upper_limit">${amp_upper_limit}</param>
+          <param name="pad_pinky_amp_ref">${pad_pinky_amp_ref}</param>
+          <param name="pad_ring_amp_ref">${pad_ring_amp_ref}</param>
+          <param name="pad_middle_amp_ref">${pad_middle_amp_ref}</param>
+          <param name="pad_index_amp_ref">${pad_index_amp_ref}</param>
+          <param name="pad_thumb_amp_ref">${pad_thumb_amp_ref}</param>
+          <param name="pad_palm_amp_ref">${pad_palm_amp_ref}</param>
+          <param name="pad_aux_amp_ref">${pad_aux_amp_ref}</param>
+        </hardware>
+        <xacro:_ssc_tactile_glove_pads prefix="${prefix}"/>
+      </ros2_control>
+    </xacro:unless>
+
+  </xacro:macro>
+
+</robot>

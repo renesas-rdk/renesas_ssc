@@ -1,0 +1,47 @@
+# Controller manager configuration for the Renesas SSC tactile glove (MOCK hardware).
+# Values are not driven by real sensors; interfaces are exposed via
+# mock_components/GenericSystem for testing broadcaster / URDF wiring.
+
+controller_manager:
+  ros__parameters:
+    update_rate: 50  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    tactile_glove_state_broadcaster:
+      type: state_interfaces_broadcaster/StateInterfacesBroadcaster
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_urdf_to_filter: false
+    joints: []
+    interfaces: []
+
+tactile_glove_state_broadcaster:
+  ros__parameters:
+    interfaces:
+      - pad_thumb/contact
+      - pad_thumb/amplitude
+      - pad_thumb/i
+      - pad_thumb/q
+      - pad_index/contact
+      - pad_index/amplitude
+      - pad_index/i
+      - pad_index/q
+      - pad_middle/contact
+      - pad_middle/amplitude
+      - pad_middle/i
+      - pad_middle/q
+      - pad_ring/contact
+      - pad_ring/amplitude
+      - pad_ring/i
+      - pad_ring/q
+      - pad_pinky/contact
+      - pad_pinky/amplitude
+      - pad_pinky/i
+      - pad_pinky/q
+      - pad_palm/contact
+      - pad_palm/amplitude
+      - pad_palm/i
+      - pad_palm/q

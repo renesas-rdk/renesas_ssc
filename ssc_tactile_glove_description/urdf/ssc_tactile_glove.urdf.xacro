@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ssc_tactile_glove">
+
+  <xacro:include filename="$(find ssc_tactile_glove_description)/urdf/ssc_tactile_glove_macro.xacro"/>
+
+  <link name="world"/>
+
+  <xacro:ssc_tactile_glove parent="world" prefix="">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ssc_tactile_glove>
+
+</robot>

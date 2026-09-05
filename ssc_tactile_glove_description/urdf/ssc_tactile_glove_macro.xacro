@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Macro for the Renesas SSC tactile glove.
+
+    The tactile glove is a ros2_control sensor with no mechanical model. Keep
+    only one attachment frame so downstream URDFs have a valid link tree while
+    the ros2_control macro owns the pad sensor interfaces.
+  -->
+
+  <xacro:macro name="ssc_tactile_glove" params="parent prefix:='' *origin">
+
+    <!-- Fixed joint to parent -->
+    <joint name="${prefix}glove_connection_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}glove_base"/>
+    </joint>
+
+    <link name="${prefix}glove_base"/>
+
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,11 @@
+<library path="ssc_tactile_glove_ros2_control_hardware_interface">
+  <class name="ssc_tactile_glove_ros2_control/SscTactileGloveHardwareInterface"
+         type="ssc_tactile_glove_ros2_control::SscTactileGloveHardwareInterface"
+         base_class_type="hardware_interface::SensorInterface">
+    <description>
+      ROS 2 control SensorInterface for the Renesas SSC tactile glove using the
+      RAA2S470X impedance sensor. Exposes per-pad amplitude, contact, i, and q
+      state interfaces for 7 sensor pads over a serial connection.
+    </description>
+  </class>
+</library>
